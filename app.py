@@ -1,3 +1,4 @@
+from werkzeug.utils import secure_filename
 from flask import Flask, render_template, request, redirect, url_for, jsonify
 from typing import List, Dict, Any
 import os
@@ -165,10 +166,12 @@ def upload_bg():
     if file.filename == '':
         return jsonify({'error': 'No file selected'}), 400
 
-    if file:
-        filepath = os.path.join(app.config['UPLOAD_FOLDER'], file.filename)
-        file.save(filepath)
-        return jsonify({'image_url': f'/static/backgrounds/{file.filename}'})
+    filename = secure_filename(file.filename)
+    if not filename:
+        return jsonify({'error': 'Invalid file name'}), 400
+    filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+    file.save(filepath)
+    return jsonify({'image_url': f'/static/backgrounds/{filename}'})
 
 if __name__ == '__main__':
     import os

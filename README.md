@@ -17,15 +17,21 @@ TaskBuddy is a simple, stylish task manager CLI and web app built with Python an
 ---
 
 ## Installation & Usage
-*Clone the repo
-  git clone https://github.com/Toriel-2640/TaskBuddy.git
-  cd TaskBuddy
+```bash
+git clone https://github.com/ToriEl-2640/TaskBuddy.git
+cd TaskBuddy
+pip install -r requirements.txt
+python app.py
+```
 
-*Install dependencies: pip install -r requirements.txt
+Then visit http://localhost:5000 in your browser (set the `PORT` environment variable to change the port).
 
-*Run the app: python app.py
+Tests: `pip install pytest` then `pytest`.
 
-*Visit http://localhost:5000 in your browser
+A command-line version is available via `python taskbuddy.py`.
+
+## Tech stack
+Python, Flask, gunicorn, plain HTML/CSS templates, JSON file storage.
 
 ---
 
